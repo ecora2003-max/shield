@@ -1,0 +1,6 @@
+build/
+app/src/main/assets/*.mp4
+app/src/main/assets/upload-config.json
+*.keystore
+*.apk
+local.properties
