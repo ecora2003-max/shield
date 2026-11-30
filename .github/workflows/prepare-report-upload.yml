@@ -1,0 +1,34 @@
+name: Prepare one-time Shield report session
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/prepare-report-upload.yml'
+      - 'scripts/issue-report-session.py'
+      - 'scripts/report-handoff-cert.pem'
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  one-report-slot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Obtain short-lived service-account token
+        id: auth
+        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093
+        with:
+          project_id: apple-tv-testing
+          workload_identity_provider: projects/661080022594/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: github-drive-runner@apple-tv-testing.iam.gserviceaccount.com
+          token_format: access_token
+          access_token_lifetime: 300s
+          access_token_scopes: https://www.googleapis.com/auth/drive
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Verify one synthetic slot, return encrypted session
+        env:
+          DRIVE_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: python3 scripts/issue-report-session.py
