@@ -124,7 +124,7 @@ public class MainActivity extends Activity implements SurfaceHolder.Callback {
             File external=getExternalFilesDir(null);
             if(external!=null)try(FileOutputStream os=new FileOutputStream(new File(external,"shield-diagnose-latest.json"))){os.write(currentBytes);}catch(IOException ignored){}
             update("Bericht gespeichert · prüfe Upload",10);
-            final String upload=ReportTransfer.upload(this,currentBytes);
+            final String upload=cancelled?"Teilergebnis lokal gespeichert; kein automatischer Upload.":ReportTransfer.upload(this,currentBytes);
             ui(()->{status.setText(cancelled?"Teilergebnis gespeichert":"Diagnose abgeschlossen");details.setText(summary(r)+"\n\n"+upload);shareText.setText("Datei: "+currentFile.getName());});
         }catch(Throwable t){ui(()->status.setText("Bericht konnte nicht gespeichert werden: "+t.getClass().getSimpleName()));}
         finally {running=false;ui(()->{save.setEnabled(currentBytes!=null);lan.setEnabled(currentBytes!=null);rerun.setEnabled(surfaceView.getHolder().getSurface().isValid());lan.requestFocus();});}

@@ -34,3 +34,9 @@ Die Clips entstehen lokal aus FFmpeg-Testmustern; keine proprietären Medien ode
 
 ## Abnahme
 APK-Signatur, Paket-/Leanback-Metadaten, und acht tatsächliche Clip-Metadaten werden im Build geprüft. Ein realer Gerätetest auf dem Philips ist unerlässlich; der Android-Emulator kann die Audio-/Video-Hardware dieses Geräts nicht ersetzen.
+
+
+## Google Drive: einmaliger Rückkanal (vorbereitet, derzeit blockiert)
+Der Ordner Shield enthält einen separaten, vom Nutzer kontrollierten Platzhalter für genau einen Diagnosebericht. Eine eng begrenzte Drive-Upload-Session kann dessen Inhalt aktualisieren; sie ist nur kurzzeitig gültig. Der Client unterstützt in der Entwicklungsfassung `{"mode":"drive-resumable-once","url":"…","expected_id":"…"}`; eine vollständige Diagnose wird per PUT übertragen und die Antwort auf erwartete Datei-ID und Dateigröße geprüft. Abgebrochene Tests verbrauchen die Session nicht. Der Token ist ausschließlich in der privaten individuellen APK, nie in GitHub.
+
+Der Vorbereitungstest auf GitHub Actions **46430528114** scheiterte an der Google-Cloud-Workload-Identity-Attributbedingung (`unauthorized_client`): Shield ist nicht autorisiert. Es wurde keine Upload-Session erstellt. Erst nach expliziter Autorisierung des Shield-Repositories für den Dienst können der synthetische Test und die Session-Erstellung erfolgen. Keine Umgehung des vorhandenen Berechtigungsmodells. Der ausgelieferte v1.0-Build hat keine eingerichtete automatische Übertragung. Der Zustand des Berichtsplatzhalters bleibt bis zur erfolgreichen Diagnose unverändert.

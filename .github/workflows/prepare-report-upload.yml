@@ -1,11 +1,5 @@
 name: Prepare one-time Shield report session
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/prepare-report-upload.yml'
-      - 'scripts/issue-report-session.py'
-      - 'scripts/report-handoff-cert.pem'
   workflow_dispatch:
 permissions:
   contents: read
